@@ -237,7 +237,7 @@ const QuizEngine: React.FC<QuizEngineProps> = ({ summaries, onFinish }) => {
       </div>
 
       <div className="flex justify-between items-center">
-        <p className="text-slate-400 text-sm font-medium">Equilibra • Especialista ANBIMA 2025</p>
+        <p className="text-slate-400 text-sm font-medium">BIMAAN • Especialista ANBIMA 2025</p>
         <button
           onClick={handleNext}
           disabled={!isAnswered}

@@ -21,16 +21,22 @@ const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab }) =>
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-50">
       {/* Mobile Nav */}
       <nav className="md:hidden bg-white border-b border-purple-100 p-4 flex justify-between items-center sticky top-0 z-50">
-        <h1 className="text-2xl font-bold text-purple-700">Equilibra</h1>
+        <h1 className="text-2xl font-black text-purple-700 flex items-center gap-2">
+          <i className="fas fa-landmark"></i>
+          BIMAAN
+        </h1>
         <button className="text-purple-600"><i className="fas fa-bars text-xl"></i></button>
       </nav>
 
       {/* Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-white border-r border-purple-100 h-screen sticky top-0">
         <div className="p-8">
-          <h1 className="text-3xl font-extrabold text-purple-700 flex items-center gap-2">
-            <i className="fas fa-brain"></i>
-            Equilibra
+          <h1 className="text-3xl font-black text-purple-700 flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <i className="fas fa-landmark text-2xl"></i>
+              <span>BIMAAN</span>
+            </div>
+            <span className="text-[10px] text-slate-400 uppercase tracking-[0.2em] font-bold">Expert Finance</span>
           </h1>
         </div>
         <nav className="flex-1 px-4 space-y-2">
@@ -52,7 +58,7 @@ const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab }) =>
         <div className="p-4 border-t border-slate-100">
           <div className="bg-purple-50 p-4 rounded-xl">
             <p className="text-xs text-purple-600 font-bold mb-1 uppercase tracking-wider">Status do Plano</p>
-            <p className="text-sm font-semibold text-slate-800">Premium IA</p>
+            <p className="text-sm font-semibold text-slate-800">Premium ANBIMA</p>
           </div>
         </div>
       </aside>

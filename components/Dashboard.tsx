@@ -18,11 +18,11 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-4xl font-black text-slate-800 tracking-tight">Painel de Especialista</h2>
-          <p className="text-slate-500 text-lg">Seu caminho para a aprovação ANBIMA começa aqui.</p>
+          <p className="text-slate-500 text-lg">Seu caminho para a aprovação ANBIMA via BIMAAN.</p>
         </div>
         <div className="bg-white px-6 py-3 rounded-2xl border border-purple-100 flex items-center gap-3 shadow-sm">
           <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
-            <i className="fas fa-chart-line"></i>
+            <i className="fas fa-landmark"></i>
           </div>
           <div>
             <p className="text-[10px] font-bold text-slate-400 uppercase">Acurácia Geral</p>
@@ -90,10 +90,10 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
         <div className="space-y-6">
           <div className="bg-purple-700 p-8 rounded-[2.5rem] shadow-2xl text-white relative overflow-hidden h-full flex flex-col justify-between">
             <div className="relative z-10">
-              <span className="bg-white/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Flash Insight</span>
+              <span className="bg-white/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Flash Insight BIMAAN</span>
               <h3 className="text-2xl font-black mb-4">Meta Anbima</h3>
               <p className="text-purple-100 text-lg font-medium leading-relaxed mb-8">
-                "O exame CPA-20 exige 70% de acerto. Mantenha sua média acima de 80% nos simulados para garantir margem de segurança."
+                "O exame CPA-20 exige 70% de acerto. Mantenha sua média acima de 80% nos simulados BIMAAN para garantir sua aprovação."
               </p>
             </div>
             <div className="relative z-10 bg-white/10 p-4 rounded-2xl border border-white/20 backdrop-blur-sm">
@@ -101,7 +101,7 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
               <p className="text-3xl font-black">{summaries.length}</p>
               <p className="text-[10px] opacity-70">Arquivos processados por IA</p>
             </div>
-            <i className="fas fa-university absolute -bottom-10 -right-10 text-white/5 text-[15rem] pointer-events-none"></i>
+            <i className="fas fa-landmark absolute -bottom-10 -right-10 text-white/5 text-[15rem] pointer-events-none"></i>
           </div>
         </div>
       </div>

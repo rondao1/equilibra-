@@ -105,9 +105,9 @@ const History: React.FC<HistoryProps> = ({ attempts }) => {
       ) : (
         <div className="bg-white rounded-[2.5rem] p-24 border border-slate-100 text-center flex flex-col items-center justify-center">
            <div className="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-6">
-             <i className="fas fa-folder-open text-4xl text-slate-200"></i>
+             <i className="fas fa-landmark text-4xl text-slate-200"></i>
            </div>
-           <p className="text-xl font-black text-slate-800 mb-2">Sem histórico nesta categoria</p>
+           <p className="text-xl font-black text-slate-800 mb-2">Sem histórico BIMAAN nesta categoria</p>
            <p className="text-slate-400 max-w-sm">
              Você ainda não realizou simulados do tipo <span className="font-bold text-purple-600">{activeSubTab === 'anbima' ? 'Oficial ANBIMA' : 'Resumos Personalizados'}</span>.
            </p>

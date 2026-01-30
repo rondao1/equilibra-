@@ -21,13 +21,14 @@ const Certificates: React.FC<CertificatesProps> = ({ attempts }) => {
           {passingAttempts.map((attempt) => (
             <div key={attempt.id} className="bg-white p-2 rounded-[2rem] shadow-2xl border border-purple-50 overflow-hidden group">
               <div className="bg-purple-700 aspect-[1.4/1] rounded-[1.8rem] flex flex-col items-center justify-center text-center p-8 text-white relative">
-                <div className="absolute top-4 right-4 bg-white/20 px-4 py-1 rounded-full text-[10px] font-bold uppercase backdrop-blur-sm">
-                  Verified by Equilibra
+                <div className="absolute top-4 right-4 bg-white/20 px-4 py-1 rounded-full text-[10px] font-bold uppercase backdrop-blur-sm flex items-center gap-1">
+                  <i className="fas fa-landmark text-[8px]"></i>
+                  Verified by BIMAAN
                 </div>
                 
                 <i className="fas fa-award text-5xl mb-4 text-amber-400 animate-bounce"></i>
                 <h4 className="text-xl font-bold mb-1">Certificado de Excelência</h4>
-                <p className="text-purple-200 text-xs uppercase tracking-widest mb-4">Simulado de {attempt.totalQuestions} questões</p>
+                <p className="text-purple-200 text-xs uppercase tracking-widest mb-4">Simulado {attempt.category || 'Custom'} de {attempt.totalQuestions} questões</p>
                 
                 <div className="w-full h-px bg-white/20 mb-4"></div>
                 
@@ -55,7 +56,7 @@ const Certificates: React.FC<CertificatesProps> = ({ attempts }) => {
           </div>
           <h3 className="text-2xl font-bold text-slate-800 mb-2">Nenhum certificado disponível</h3>
           <p className="text-slate-500 max-w-md mx-auto">
-            Você precisa atingir pelo menos 70% de acerto em um simulado para desbloquear seu primeiro certificado de estudos.
+            Você precisa atingir pelo menos 70% de acerto em um simulado oficial para desbloquear seu primeiro certificado de estudos BIMAAN.
           </p>
           <button className="mt-8 bg-purple-600 text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-purple-200 hover:bg-purple-700">
             Fazer um Simulado Agora
