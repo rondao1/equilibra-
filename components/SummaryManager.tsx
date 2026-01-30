@@ -27,47 +27,47 @@ const SummaryManager: React.FC<SummaryManagerProps> = ({ summaries, onAddSummary
     <div className="space-y-8 animate-fadeIn">
       <header className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold text-slate-800">Meus Resumos</h2>
-          <p className="text-slate-500">Crie resumos para que a IA gere seus simulados.</p>
+          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">Biblioteca de Tópicos</h2>
+          <p className="text-slate-500">Alimente a IA com seus próprios materiais de estudo.</p>
         </div>
         <button
           onClick={() => setShowAdd(!showAdd)}
-          className="bg-purple-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-purple-200 hover:bg-purple-700 transition-all flex items-center gap-2"
+          className="bg-emerald-600 text-yellow-300 px-6 py-3 rounded-2xl font-black shadow-lg shadow-emerald-100 hover:bg-emerald-700 transition-all flex items-center gap-2 active:scale-95"
         >
           <i className={`fas ${showAdd ? 'fa-times' : 'fa-plus'}`}></i>
-          {showAdd ? 'Cancelar' : 'Novo Resumo'}
+          {showAdd ? 'Fechar' : 'Novo Resumo'}
         </button>
       </header>
 
       {showAdd && (
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border-2 border-purple-100 shadow-xl space-y-4 animate-slideDown">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-xl space-y-4 animate-slideDown">
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-1">Título do Assunto</label>
+            <label className="block text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Assunto Financeiro</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Revolução Francesa, Fotossíntese, Cálculo I"
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+              placeholder="Ex: Resolução CVM 175, Derivativos, Mercado de Capitais..."
+              className="w-full px-5 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all bg-slate-50/50"
               required
             />
           </div>
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-1">Conteúdo do Resumo</label>
+            <label className="block text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Conteúdo Detalhado</label>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="Digite ou cole aqui o conteúdo que você quer estudar..."
+              placeholder="Insira as notas importantes que você quer que a IA aprenda..."
               rows={8}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all resize-none"
+              className="w-full px-5 py-4 rounded-2xl border border-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all resize-none bg-slate-50/50"
               required
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-purple-700 transition-all shadow-md"
+            className="w-full bg-blue-700 text-white py-5 rounded-2xl font-black text-lg hover:bg-blue-800 transition-all shadow-md active:scale-[0.99]"
           >
-            Salvar e Processar com IA
+            Processar com IA BIMAAN
           </button>
         </form>
       )}
@@ -75,32 +75,33 @@ const SummaryManager: React.FC<SummaryManagerProps> = ({ summaries, onAddSummary
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {summaries.length > 0 ? (
           summaries.map((summary) => (
-            <div key={summary.id} className="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm hover:shadow-md transition-shadow group">
+            <div key={summary.id} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all group relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1 h-full bg-emerald-600"></div>
               <div className="flex justify-between items-start mb-4">
                 <h3 className="text-xl font-bold text-slate-800 line-clamp-1">{summary.title}</h3>
                 <button
                   onClick={() => onDeleteSummary(summary.id)}
                   className="text-slate-300 hover:text-red-500 p-2 transition-colors"
                 >
-                  <i className="fas fa-trash"></i>
+                  <i className="fas fa-trash-alt text-xs"></i>
                 </button>
               </div>
-              <p className="text-slate-500 text-sm line-clamp-4 mb-4 leading-relaxed">
+              <p className="text-slate-500 text-sm line-clamp-3 mb-6 leading-relaxed">
                 {summary.content}
               </p>
               <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                <span className="text-xs text-slate-400">Criado em {new Date(summary.createdAt).toLocaleDateString()}</span>
-                <span className="bg-purple-50 text-purple-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Pronto para Simulado</span>
+                <span className="text-[10px] text-slate-400 font-bold uppercase">{new Date(summary.createdAt).toLocaleDateString()}</span>
+                <span className="text-blue-700 text-[10px] font-black px-3 py-1 bg-blue-50 rounded-full uppercase tracking-tighter">Sincronizado</span>
               </div>
             </div>
           ))
         ) : (
-          <div className="col-span-full py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400">
-            <div className="bg-slate-50 w-20 h-20 rounded-full flex items-center justify-center mb-4">
-              <i className="fas fa-book-open text-3xl"></i>
+          <div className="col-span-full py-20 bg-slate-50 rounded-[3rem] border border-slate-100 flex flex-col items-center justify-center text-slate-300">
+            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i className="fas fa-book-reader text-3xl"></i>
             </div>
-            <p className="text-xl font-medium">Nenhum resumo encontrado.</p>
-            <p className="text-sm">Comece adicionando seu primeiro tópico de estudos.</p>
+            <p className="text-lg font-bold">Biblioteca vazia</p>
+            <p className="text-sm">Adicione resumos para gerar simulados personalizados.</p>
           </div>
         )}
       </div>

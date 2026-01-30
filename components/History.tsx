@@ -15,44 +15,44 @@ const History: React.FC<HistoryProps> = ({ attempts }) => {
     <div className="space-y-8 animate-fadeIn">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">Histórico de Estudos</h2>
-          <p className="text-slate-500">Acompanhe sua performance em relação à meta de 70%.</p>
+          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">Evolução do Candidato</h2>
+          <p className="text-slate-500">Mantenha seu desempenho acima de <span className="text-emerald-600 font-bold">70%</span>.</p>
         </div>
       </header>
 
       {/* Sub-tabs */}
-      <div className="flex p-1 bg-slate-200/50 rounded-2xl w-full md:w-fit">
+      <div className="flex p-1.5 bg-slate-100 rounded-2xl w-full md:w-fit">
         <button
           onClick={() => setActiveSubTab('anbima')}
           className={`flex-1 md:flex-none px-8 py-3 rounded-xl font-bold transition-all ${
-            activeSubTab === 'anbima' ? 'bg-white text-purple-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+            activeSubTab === 'anbima' ? 'bg-white text-emerald-700 shadow-md' : 'text-slate-500 hover:text-slate-700'
           }`}
         >
-          Simulados Oficiais (ANBIMA)
+          Exames Oficiais
         </button>
         <button
           onClick={() => setActiveSubTab('custom')}
           className={`flex-1 md:flex-none px-8 py-3 rounded-xl font-bold transition-all ${
-            activeSubTab === 'custom' ? 'bg-white text-purple-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+            activeSubTab === 'custom' ? 'bg-white text-blue-700 shadow-md' : 'text-slate-500 hover:text-slate-700'
           }`}
         >
-          Simulados de Resumos
+          Treinos de Resumo
         </button>
       </div>
 
       {filteredAttempts.length > 0 ? (
-        <div className="bg-white rounded-3xl border border-purple-100 overflow-hidden shadow-xl">
+        <div className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-purple-50 text-purple-700 text-xs font-bold uppercase tracking-wider">
-                <th className="px-6 py-5">Data e Horário</th>
-                <th className="px-6 py-5">Certificação / Tipo</th>
+              <tr className="bg-slate-50 text-slate-600 text-[10px] font-black uppercase tracking-widest border-b border-slate-100">
+                <th className="px-6 py-5">Realização</th>
+                <th className="px-6 py-5">Selo / Tipo</th>
                 <th className="px-6 py-5">Acertos</th>
-                <th className="px-6 py-5">Desempenho</th>
-                <th className="px-6 py-5 text-center">Status (Min. 70%)</th>
+                <th className="px-6 py-5">Progresso</th>
+                <th className="px-6 py-5 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-50">
               {filteredAttempts.slice().reverse().map((attempt) => {
                 const percentage = (attempt.score / attempt.totalQuestions) * 100;
                 const isApproved = percentage >= 70;
@@ -60,40 +60,36 @@ const History: React.FC<HistoryProps> = ({ attempts }) => {
                   <tr key={attempt.id} className="hover:bg-slate-50/50 transition-colors">
                     <td className="px-6 py-5">
                       <p className="font-bold text-slate-800">{new Date(attempt.date).toLocaleDateString()}</p>
-                      <p className="text-xs text-slate-400 font-medium">{new Date(attempt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                      <p className="text-[10px] text-slate-400 font-bold">{new Date(attempt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                     </td>
                     <td className="px-6 py-5">
-                      <div className="flex flex-col gap-1">
-                        <span className="font-black text-slate-700">
-                          {attempt.quizType === 'anbima' ? attempt.category : 'Customizado'}
-                        </span>
-                        <span className="text-[10px] text-slate-400 font-bold uppercase">
-                          {attempt.totalQuestions} Questões
-                        </span>
-                      </div>
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-black tracking-widest border ${
+                        attempt.quizType === 'anbima' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' : 'bg-blue-50 border-blue-100 text-blue-700'
+                      }`}>
+                        {attempt.quizType === 'anbima' ? attempt.category : 'IA TRAIN'}
+                      </span>
                     </td>
                     <td className="px-6 py-5">
-                      <span className="font-bold text-slate-700">{attempt.score} <span className="text-slate-300">/</span> {attempt.totalQuestions}</span>
+                      <span className="font-black text-slate-700 text-lg">{attempt.score}<span className="text-slate-300 font-medium">/{attempt.totalQuestions}</span></span>
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
                         <div className="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
                           <div 
-                            className={`h-full transition-all duration-1000 ${isApproved ? 'bg-green-500' : 'bg-red-500'}`}
+                            className={`h-full ${isApproved ? 'bg-emerald-500' : 'bg-red-500'}`}
                             style={{ width: `${percentage}%` }}
                           ></div>
                         </div>
-                        <span className={`font-black ${isApproved ? 'text-green-600' : 'text-red-600'}`}>{percentage.toFixed(0)}%</span>
+                        <span className={`font-black ${isApproved ? 'text-emerald-600' : 'text-red-600'}`}>{percentage.toFixed(0)}%</span>
                       </div>
                     </td>
                     <td className="px-6 py-5 text-center">
-                      <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black tracking-tight ${
+                      <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-black tracking-widest ${
                         isApproved 
-                        ? 'bg-green-100 text-green-700 border border-green-200' 
-                        : 'bg-red-100 text-red-700 border border-red-200'
+                        ? 'bg-emerald-100 text-emerald-800' 
+                        : 'bg-red-100 text-red-800'
                       }`}>
-                        <i className={`fas ${isApproved ? 'fa-check-circle' : 'fa-exclamation-circle'}`}></i>
-                        {isApproved ? 'APROVADO' : 'REPROVADO'}
+                        {isApproved ? 'APROVADO' : 'REVISAR'}
                       </div>
                     </td>
                   </tr>
@@ -103,14 +99,10 @@ const History: React.FC<HistoryProps> = ({ attempts }) => {
           </table>
         </div>
       ) : (
-        <div className="bg-white rounded-[2.5rem] p-24 border border-slate-100 text-center flex flex-col items-center justify-center">
-           <div className="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-6">
-             <i className="fas fa-landmark text-4xl text-slate-200"></i>
-           </div>
-           <p className="text-xl font-black text-slate-800 mb-2">Sem histórico BIMAAN nesta categoria</p>
-           <p className="text-slate-400 max-w-sm">
-             Você ainda não realizou simulados do tipo <span className="font-bold text-purple-600">{activeSubTab === 'anbima' ? 'Oficial ANBIMA' : 'Resumos Personalizados'}</span>.
-           </p>
+        <div className="bg-slate-50 rounded-[2.5rem] p-24 border border-slate-100 text-center flex flex-col items-center justify-center">
+           <i className="fas fa-landmark text-4xl text-slate-200 mb-6"></i>
+           <p className="text-xl font-black text-slate-800">Sem histórico BIMAAN</p>
+           <p className="text-slate-400">Complete seu primeiro simulado para ver seu progresso aqui.</p>
         </div>
       )}
     </div>

@@ -18,10 +18,10 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-4xl font-black text-slate-800 tracking-tight">Painel de Especialista</h2>
-          <p className="text-slate-500 text-lg">Seu caminho para a aprovação ANBIMA via BIMAAN.</p>
+          <p className="text-slate-500 text-lg">Seu caminho para a aprovação ANBIMA via <span className="text-emerald-600 font-bold">BIMAAN</span>.</p>
         </div>
-        <div className="bg-white px-6 py-3 rounded-2xl border border-purple-100 flex items-center gap-3 shadow-sm">
-          <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+        <div className="bg-slate-50 px-6 py-3 rounded-2xl border border-slate-100 flex items-center gap-3 shadow-sm">
+          <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-yellow-400 shadow-lg">
             <i className="fas fa-landmark"></i>
           </div>
           <div>
@@ -36,43 +36,42 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
           <button
             key={cat}
             onClick={() => onStartAnbima(cat)}
-            className="group relative bg-white p-8 rounded-[2rem] border border-purple-50 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 overflow-hidden text-left"
+            className="group relative bg-white p-8 rounded-[2rem] border border-slate-100 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 overflow-hidden text-left"
           >
-            <div className="absolute -right-4 -top-4 w-24 h-24 bg-purple-50 rounded-full group-hover:bg-purple-600 transition-colors duration-500 opacity-20 group-hover:opacity-100"></div>
-            <i className={`fas fa-award text-3xl mb-4 transition-colors duration-500 ${cat === 'CEA' ? 'text-amber-500' : 'text-purple-600'} group-hover:text-white relative z-10`}></i>
+            <div className="absolute -right-4 -top-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:bg-emerald-600 transition-colors duration-500 opacity-30 group-hover:opacity-100"></div>
+            <i className={`fas fa-award text-3xl mb-4 transition-colors duration-500 ${cat === 'CEA' ? 'text-yellow-500' : 'text-emerald-600'} group-hover:text-yellow-400 relative z-10`}></i>
             <h3 className="text-2xl font-black text-slate-800 group-hover:text-white transition-colors duration-500 relative z-10">{cat}</h3>
-            <p className="text-slate-500 text-sm group-hover:text-purple-100 transition-colors duration-500 relative z-10">Simulado Completo 2025</p>
-            <div className="mt-6 flex items-center gap-2 text-purple-600 group-hover:text-white font-bold text-xs uppercase relative z-10">
-              Começar agora <i className="fas fa-arrow-right"></i>
+            <p className="text-slate-500 text-sm group-hover:text-emerald-50 transition-colors duration-500 relative z-10">Simulado Oficial 2025</p>
+            <div className="mt-6 flex items-center gap-2 text-emerald-600 group-hover:text-yellow-400 font-bold text-xs uppercase relative z-10">
+              Praticar agora <i className="fas fa-arrow-right"></i>
             </div>
           </button>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white p-8 rounded-[2.5rem] border border-purple-100 shadow-sm">
+        <div className="lg:col-span-2 bg-slate-50/50 p-8 rounded-[2.5rem] border border-slate-100">
           <h3 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3">
-            <i className="fas fa-history text-purple-600"></i>
-            Últimas Simulações
+            <i className="fas fa-history text-blue-700"></i>
+            Últimas Atividades
           </h3>
           {attempts.length > 0 ? (
             <div className="space-y-4">
               {attempts.slice(-4).reverse().map((attempt) => {
                 const perc = (attempt.score / attempt.totalQuestions) * 100;
                 return (
-                  <div key={attempt.id} className="flex items-center justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-purple-200 transition-colors">
+                  <div key={attempt.id} className="flex items-center justify-between p-5 bg-white rounded-2xl border border-slate-100 hover:border-emerald-200 transition-colors shadow-sm">
                     <div className="flex items-center gap-5">
-                      <div className={`w-4 h-4 rounded-full ${perc >= 70 ? 'bg-green-500' : 'bg-orange-500'} shadow-[0_0_15px_rgba(34,197,94,0.3)]`}></div>
+                      <div className={`w-4 h-4 rounded-full ${perc >= 70 ? 'bg-emerald-500' : 'bg-red-500'} shadow-md`}></div>
                       <div>
                         <p className="font-bold text-slate-800 text-lg">
-                          {attempt.quizType === 'anbima' ? `Simulado ${attempt.category}` : 'Revisão Customizada'}
+                          {attempt.quizType === 'anbima' ? `Simulado ${attempt.category}` : 'Revisão IA'}
                         </p>
-                        <p className="text-xs text-slate-400 font-medium">{new Date(attempt.date).toLocaleDateString()} às {new Date(attempt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                        <p className="text-xs text-slate-400 font-medium">{new Date(attempt.date).toLocaleDateString()}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className={`text-2xl font-black ${perc >= 70 ? 'text-green-600' : 'text-purple-600'}`}>{perc.toFixed(0)}%</p>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{attempt.score}/{attempt.totalQuestions} acertos</p>
+                      <p className={`text-2xl font-black ${perc >= 70 ? 'text-emerald-600' : 'text-slate-600'}`}>{perc.toFixed(0)}%</p>
                     </div>
                   </div>
                 );
@@ -81,25 +80,23 @@ const Dashboard: React.FC<DashboardProps> = ({ summaries, attempts, onStartAnbim
           ) : (
             <div className="text-center py-16 text-slate-300">
               <i className="fas fa-scroll text-6xl mb-4 opacity-10"></i>
-              <p className="text-lg font-bold">Nenhum exame realizado.</p>
-              <p className="text-sm">Selecione uma certificação acima para começar.</p>
+              <p className="text-lg font-bold">Inicie sua jornada BIMAAN</p>
             </div>
           )}
         </div>
 
         <div className="space-y-6">
-          <div className="bg-purple-700 p-8 rounded-[2.5rem] shadow-2xl text-white relative overflow-hidden h-full flex flex-col justify-between">
+          <div className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-blue-800 p-8 rounded-[2.5rem] shadow-xl text-white relative overflow-hidden h-full flex flex-col justify-between">
             <div className="relative z-10">
-              <span className="bg-white/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Flash Insight BIMAAN</span>
-              <h3 className="text-2xl font-black mb-4">Meta Anbima</h3>
-              <p className="text-purple-100 text-lg font-medium leading-relaxed mb-8">
-                "O exame CPA-20 exige 70% de acerto. Mantenha sua média acima de 80% nos simulados BIMAAN para garantir sua aprovação."
+              <span className="bg-yellow-400/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block text-yellow-300">Padrão Brasil</span>
+              <h3 className="text-2xl font-black mb-4">Meta 70%+</h3>
+              <p className="text-emerald-50 text-lg font-medium leading-relaxed mb-8">
+                "No BIMAAN, focamos no histórico de 7 anos para garantir que você atinja a meta mínima exigida pela ANBIMA."
               </p>
             </div>
             <div className="relative z-10 bg-white/10 p-4 rounded-2xl border border-white/20 backdrop-blur-sm">
-              <p className="text-xs font-bold uppercase mb-2">Seus Resumos</p>
+              <p className="text-xs font-bold uppercase mb-2 text-yellow-400">Tópicos Salvos</p>
               <p className="text-3xl font-black">{summaries.length}</p>
-              <p className="text-[10px] opacity-70">Arquivos processados por IA</p>
             </div>
             <i className="fas fa-landmark absolute -bottom-10 -right-10 text-white/5 text-[15rem] pointer-events-none"></i>
           </div>
